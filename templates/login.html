@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    
+    <link rel="stylesheet"  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+s    <style>
+        body{
+            background-color:  #2B3144;
+            margin: 0;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 0;
+            min-height: 100vh;
+        }
+        .card{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            background-color:#020418;
+            width: 460px;
+            border: 2px solid black;
+            border-radius: 16px;
+            padding: 50px;
+            
+        }
+        .card h2{
+            
+            color: rgb(255, 255, 255);
+            font-size: 40PX;
+        }
+        .card input{
+            width: 300px;
+            padding: 0 20px;
+            border-radius: 30px;
+            height: 40px;
+            
+        }
+        .card label{
+            color: aqua;
+            padding: 16px;
+        }
+        .card form > div{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .button-container{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .login{
+            width: 100px;
+            background-color:rgb(94, 251, 251);
+            border-radius: 30px;
+            height: 40px;
+            
+        }
+        .login:hover{
+            background-color: rgb(214, 246, 246);
+            border-color: aqua;
+        }
+        .signup{
+
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+
+            width: 100px;
+            border-radius: 30px;
+            background-color: rgb(244, 185, 97);
+            height: 40px;
+            color: black;
+
+
+        }
+        .signup:hover{
+            background-color: rgb(247, 229, 202);
+            border-color: rgb(244,185,97);
+        }
+        
+    </style>     
+</head>
+<body>
+    <div class="container">
+        
+        <div class="card">
+            <h2>Login</h2>
+            <form  method="POST">
+                {% csrf_token %}
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="Username">
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Password">
+                </div>
+                <div>
+                    <div class="button-container">
+                        <button class="login" type="submit">Login</button>
+                    
+                        <a href="{% url 'register' %}" class="signup">Signup</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

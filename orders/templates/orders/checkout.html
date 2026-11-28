@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4 shaddow">
+        <h2>Checkout</h2>
+        <form  method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label>Address</label>
+                <textarea
+                    name="address"
+                    class="form-control"
+                    required></textarea>
+                
+            </div>
+            <div class="mb-3">
+                <label>Payment Method</label>
+
+                <select
+                    name="payment_method"
+                    class="form-control"
+                    required>
+                
+                    <option value="">
+                        Select Payment
+                    </option>
+                    <option value="COD">
+                        Cash On Delivery
+                    </option>
+                    <option value="ONLINE">
+                        Online Payment
+                    </option>
+                </select>
+
+            </div>
+            <button class="btn btn-success">Continue</button>
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

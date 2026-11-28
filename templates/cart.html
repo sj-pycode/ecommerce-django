@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Cart</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for items in cart_items %}
+    <tr>
+        <td>{{items.product.prdt_name}}</td>
+        <td>{{items.product.prdt_price}}</td>
+        <td>{{items.quantity}}</td>
+        <td>{{items.total_price}}</td>
+        <td>
+            <a href="/cart/remove/{{ items.id }}/" class="btn btn-danger">Remove</a>
+        </td>
+
+    </tr>
+    
+    {% endfor %}
+</table>
+
+<h3>Total Amount : ₹ {{total}} </h3>
+<a href="{% url 'checkout' %}" class="btn btn-success">Place Order</a>
+{% endblock %}
