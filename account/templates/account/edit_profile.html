@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="cardp-4 shaddow">
+        <h2 class="mb-4">Edit Profile</h2>
+
+        <form method="POst">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" value="{{user.email}}">
+            </div>
+
+            <div class="mb-3">
+                <label>First Name</label>
+                <input type="text" name="first_name" class="form-control" value="{{user.first_name}}">
+            </div>
+
+            <div class="mb-3">
+                <label>Last Name</label>
+                <input type="text" name="last_name" class="form-control" value="{{user.last_name}}">
+            </div>
+
+            <div class="mb-3">
+                <label for="address">Address</label>
+
+                <textarea
+                    name="address"
+                    id="address"
+                    class="form-control"
+                    rows="4">{{ user.address }}</textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

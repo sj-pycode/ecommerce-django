@@ -30,8 +30,13 @@
             {{ user_data.last_name }}
         </p>
 
+        <p>
+            <strong>Address</strong>
+            {{ profile.address}}
+        </p>
+
     </div>
-    <button>Edit</button>
+    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
 </div>
 
 {% endblock %}
